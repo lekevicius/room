@@ -274,7 +274,7 @@ final class PageContainerView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
 
     /// The page's frame: where docked DevTools puts it, else the whole container.
@@ -295,14 +295,14 @@ final class PageContainerView: NSView {
 }
 
 final class FlippedPaneView: NSView {
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
 }
 
 /// Holds the page's dialog or interstitial over the page view; without one
 /// it lets every event through to the page.
 final class PromptLayerView: NSView {
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
 
     override func hitTest(_ point: NSPoint) -> NSView? {
@@ -317,7 +317,7 @@ final class ToolLayerView: NSView {
     /// After every layout (the status pill and the indicator re-place themselves).
     var onLayout: (() -> Void)?
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
 
     override func layout() {

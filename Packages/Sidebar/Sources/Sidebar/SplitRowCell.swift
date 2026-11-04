@@ -49,7 +49,7 @@ final class SplitGroupCellView: NSTableCellView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
 
     func configure(_ model: SplitRowModel) {
         self.model = model

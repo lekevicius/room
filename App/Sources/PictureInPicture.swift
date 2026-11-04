@@ -208,7 +208,7 @@ final class PictureInPictureContentView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
 
     func setTitle(_ title: String, icon: NSImage?) { bar.set(title: title, icon: icon) }
 
@@ -312,7 +312,7 @@ private final class PictureInPictureBar: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     // The bar drags the panel.
     override var mouseDownCanMoveWindow: Bool { true }
 

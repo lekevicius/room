@@ -64,7 +64,7 @@ public final class DownloadsButton: PressableView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    public override var isFlipped: Bool { true }
+    nonisolated public override var isFlipped: Bool { true }
     public override var mouseDownCanMoveWindow: Bool { false }
     public override var wantsUpdateLayer: Bool { true }
     /// The glass's rim and shadow reach past the square (as `makeGlass`).
@@ -281,6 +281,6 @@ public enum DownloadsMetrics {
 
 /// The downloads button's ring and badge: drawn above its glass, never the target of a click.
 private final class PassThroughView: NSView {
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
 }

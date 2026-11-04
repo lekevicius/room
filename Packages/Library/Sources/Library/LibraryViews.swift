@@ -10,7 +10,7 @@ public final class LibraryView: NSView {
     /// Esc with the keyboard in the table (the field handles its own).
     var onCancel: (() -> Void)?
 
-    public override var isFlipped: Bool { true }
+    nonisolated public override var isFlipped: Bool { true }
 
     public override init(frame: NSRect) {
         super.init(frame: frame)
@@ -246,7 +246,7 @@ final class LibraryItemCell: NSTableCellView {
         subtitle.frame = NSRect(x: x, y: title.frame.maxY, width: subtitleWidth, height: subtitle.frame.height)
     }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
 }
 
 /// A borderless button that runs a closure.

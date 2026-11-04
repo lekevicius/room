@@ -171,7 +171,7 @@ final class EntryCellView: NSTableCellView, NSTextFieldDelegate {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
 
     func configure(_ model: EntryRowModel) {
         if textScale.needsUpdate() {
@@ -566,7 +566,7 @@ final class SpaceTitleCellView: NSTableCellView, NSTextFieldDelegate {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
 
     func configure(_ space: Space) {
         applyTextScale()
@@ -726,7 +726,7 @@ final class SeparatorCellView: NSTableCellView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
 
     func configure(todayCount: Int, pointerInside: Bool) {
         if textScale.needsUpdate() { clearButton.font = Typography.sidebarSecondary }
@@ -814,7 +814,7 @@ final class NewTabCellView: NSTableCellView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
 
     override func layout() {
         super.layout()

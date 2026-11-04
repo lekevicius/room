@@ -45,7 +45,7 @@ public final class CardEmptyStateView: NSView {
         needsLayout = true
     }
 
-    public override var isFlipped: Bool { true }
+    nonisolated public override var isFlipped: Bool { true }
     public override var mouseDownCanMoveWindow: Bool { false }
 
     public override func layout() {

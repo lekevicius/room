@@ -74,7 +74,7 @@ final class PaletteRowsView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
 
     private func pointerMoved(over index: Int) {
         let location = NSEvent.mouseLocation
@@ -207,7 +207,7 @@ final class PaletteRowView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
 
     private static func makeLabel(font: NSFont) -> NSTextField {

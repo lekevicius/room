@@ -48,7 +48,7 @@ public final class NavigationButtonsView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    public override var isFlipped: Bool { true }
+    nonisolated public override var isFlipped: Bool { true }
     public override var mouseDownCanMoveWindow: Bool { false }
     public override var intrinsicContentSize: NSSize { NSSize(width: preferredWidth(showsReload: showsReload), height: GlassControlMetrics.size) }
     public override var fittingSize: NSSize { intrinsicContentSize }

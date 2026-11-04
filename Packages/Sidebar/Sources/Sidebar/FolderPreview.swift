@@ -190,7 +190,7 @@ final class FolderPreviewController: NSViewController, NSSearchFieldDelegate {
 }
 
 private final class FlippedStack: NSView {
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
 }
 
 /// One tab in the folder preview: icon and title; highlighted like a hovered row.
@@ -216,7 +216,7 @@ private final class FolderPreviewRow: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
 
     override func layout() {
         super.layout()

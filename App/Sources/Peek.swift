@@ -239,7 +239,7 @@ final class PeekOverlayView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
 
     /// The card: nearly the full height, centred, its sides leaving room for the buttons (5.13).
@@ -302,7 +302,7 @@ final class PeekHeaderView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
     override var fittingSize: NSSize { NSSize(width: bounds.width, height: PeekMetrics.headerHeight) }
 
@@ -352,7 +352,7 @@ final class PeekButtonsView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
     override var fittingSize: NSSize {
         NSSize(width: PeekMetrics.buttonSize, height: 3 * PeekMetrics.buttonSize + 2 * PeekMetrics.buttonGap)

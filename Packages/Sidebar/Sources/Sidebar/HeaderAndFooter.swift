@@ -78,7 +78,7 @@ public final class AddressFieldView: PressableView {
     /// The site button: the permission popover and the site panel point at it (ROADMAP 2.6).
     public var siteButtonView: NSView { siteButton }
 
-    public override var isFlipped: Bool { true }
+    nonisolated public override var isFlipped: Bool { true }
     public override var wantsUpdateLayer: Bool { true }
     public override var mouseDownCanMoveWindow: Bool { false }
 
@@ -257,7 +257,7 @@ public final class ExtensionBarView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    public override var isFlipped: Bool { true }
+    nonisolated public override var isFlipped: Bool { true }
     public override var mouseDownCanMoveWindow: Bool { false }
 
     /// The least the bar shows: the puzzle piece alone, while there is an extension with an action
@@ -566,7 +566,7 @@ final class SidebarFooterView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { true }
 
     override func mouseDown(with event: NSEvent) {
@@ -815,7 +815,7 @@ final class SpaceIconView: PressableView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
     override var wantsUpdateLayer: Bool { true }
 

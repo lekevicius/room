@@ -55,7 +55,7 @@ final class SplitView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
 
     var isSplit: Bool { presentation != nil }
@@ -316,7 +316,7 @@ final class SplitPaneView: NSView, DisplayOptionsObserving {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
 
     // VoiceOver (5.3a): in a split, each pane is a group named by its page; the focused one says so.
@@ -479,7 +479,7 @@ final class PaneHeaderView: NSVisualEffectView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
 
     func set(host: String) { domain.stringValue = host }
@@ -563,7 +563,7 @@ final class SplitResizerView: NSView {
     var onEnd: (() -> Void)?
     var onReset: (() -> Void)?
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
 
     private var cursor: NSCursor { divider?.axis == .horizontal ? .resizeUpDown : .resizeLeftRight }
@@ -637,7 +637,7 @@ final class SplitDropOverlayView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
 
     private func target(_ info: any NSDraggingInfo) -> (entry: UUID?, zone: SplitGeometry.DropZone, frame: CGRect)? {
         let point = convert(info.draggingLocation, from: nil)

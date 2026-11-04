@@ -175,7 +175,7 @@ final class MediaRowView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
 
     /// The card's height now (the body view lays it out from the footer up).
@@ -381,7 +381,7 @@ final class MediaRowView: NSView {
 
 /// The mini-player's clipped content.
 private final class MediaRowContentView: NSView {
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
 }
 
 /// The mini-player's progress: a rounded track and the elapsed part; a click seeks.
@@ -391,7 +391,7 @@ final class MediaProgressView: NSView {
         didSet { if fraction != oldValue { needsDisplay = true } }
     }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
 
     override func draw(_ dirtyRect: NSRect) {
@@ -448,7 +448,7 @@ final class MarqueeLabel: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var fittingSize: NSSize { NSSize(width: ceil(field.fittingSize.width), height: ceil(field.fittingSize.height)) }
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
 

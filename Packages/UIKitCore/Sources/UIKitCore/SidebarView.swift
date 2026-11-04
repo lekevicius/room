@@ -137,7 +137,7 @@ public final class SidebarView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    public override var isFlipped: Bool { true }
+    nonisolated public override var isFlipped: Bool { true }
 
     // The sidebar background is the window's drag handle.
     public override var mouseDownCanMoveWindow: Bool { true }
@@ -222,5 +222,5 @@ public final class SidebarView: NSView {
 
 /// A plain flipped container.
 public final class FlippedView: NSView {
-    public override var isFlipped: Bool { true }
+    nonisolated public override var isFlipped: Bool { true }
 }

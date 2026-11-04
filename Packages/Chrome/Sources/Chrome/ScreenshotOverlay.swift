@@ -59,7 +59,7 @@ public final class ScreenshotOverlayView: NSView {
 
     private static let actions: [Action] = [.copy, .save, .openAsTab, .fullPage, .close]
 
-    public override var isFlipped: Bool { true }
+    nonisolated public override var isFlipped: Bool { true }
     public override var acceptsFirstResponder: Bool { true }
 
     public override func viewDidChangeEffectiveAppearance() {

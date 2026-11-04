@@ -37,7 +37,7 @@ public final class GlassButtonGroup: NSView {
     @available(*, unavailable)
     public required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    public override var isFlipped: Bool { true }
+    nonisolated public override var isFlipped: Bool { true }
     public override var mouseDownCanMoveWindow: Bool { false }
     public override var intrinsicContentSize: NSSize {
         NSSize(width: GlassControlMetrics.groupWidth(items.count), height: GlassControlMetrics.size)
@@ -118,6 +118,6 @@ public final class GlassButtonGroup: NSView {
 }
 
 private final class FlippedGroupContent: NSView {
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
 }

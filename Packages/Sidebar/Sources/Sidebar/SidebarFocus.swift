@@ -456,7 +456,7 @@ final class OverflowIndicatorView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
 
     /// Shown or hidden with a short fade (5.13); at once under Reduce Motion.

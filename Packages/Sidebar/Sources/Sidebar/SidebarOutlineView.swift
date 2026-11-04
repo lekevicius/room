@@ -270,7 +270,7 @@ final class SidebarRowView: NSTableRowView {
     var isDropTarget = false { didSet { if isDropTarget != oldValue { needsDisplay = true } } }
     var showsFocusRing = false { didSet { if showsFocusRing != oldValue { needsDisplay = true } } }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
 
     override func drawBackground(in dirtyRect: NSRect) {

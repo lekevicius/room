@@ -1235,7 +1235,7 @@ public final class SidebarBodyView: NSView, SidebarChromeInsetting {
     /// The lists under a two-finger swipe: the current one and its neighbour.
     private var interactive: (current: NSView, neighbour: NSView?, sign: CGFloat)?
 
-    public override var isFlipped: Bool { true }
+    nonisolated public override var isFlipped: Bool { true }
     public override var mouseDownCanMoveWindow: Bool { true }
 
     // MARK: The pointer over the sidebar (B-118)
@@ -1626,7 +1626,7 @@ public final class SidebarBodyView: NSView, SidebarChromeInsetting {
 
 /// The clipping box the lists slide in.
 final class ListContainerView: NSView {
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { true }
 }
 
