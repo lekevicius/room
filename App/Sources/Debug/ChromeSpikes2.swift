@@ -65,6 +65,8 @@ extension SpikeRunner.Context {
         if only.contains("security") { await securityCheck() }
         // One public HSTS host with a bad certificate: only when asked (`-RoomSpikeOnly hsts`, 3.4a, B-24).
         if only.contains("hsts") { await hstsCheck() }
+        // Closing a tab while its certificate prompt shows (builds 24 and 28 crashed): only when asked.
+        if only.contains("certificateclose") { await certificateCloseCheck() }
         if runs("print") { await printCheck() }
         if runs("status") { await statusPillCheck() }
         if runs("sitepanel") { await sitePanelCheck() }
@@ -337,6 +339,21 @@ extension SpikeRunner.Context {
             try? await Task.sleep(for: .milliseconds(500))
             _ = page
         }
+    }
+
+    /// Builds 24 and 28 crashed closing a tab with its certificate prompt
+    /// open (⌘W): the close answered the prompt while Chromium destroyed
+    /// the page, and RoomCore's denial stopped the dying WebContents. The
+    /// tab closes; the app is still here to record it.
+    private func certificateCloseCheck() async {
+        guard let page = session.newPage(URL(string: Self.secureServer + "secure.html")!),
+              let entry = tabs.entryID(for: page) else { return SpikeRunner.record("error", "no page") }
+        let shown = await waitForDialog()
+        sidebar.select(entry)
+        sidebar.closeCommandTargets()
+        let gone = await waitUntil(5) { self.store.entry(entry) == nil && page.state == .closed }
+        try? await Task.sleep(for: .milliseconds(800))
+        SpikeRunner.record("certificate_close", "prompt=\(shown) closed=\(gone) prompt after=\(dialogName(prompts.visibleDialog?.dialog))")
     }
 
     /// RoomCore (3.3b) opens Chrome's print preview: a Views dialog in

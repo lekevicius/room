@@ -300,7 +300,9 @@ bool HandleCertificateError(content::WebContents* contents,
               webContents:wrapper
       didFailCertificateCheck:error
                    completion:^(BOOL proceed) {
-                     if (*answered || !weak) {
+                     // An answer while the page is being destroyed (its tab
+                     // closed with the prompt open) has nothing to stop.
+                     if (*answered || !weak || weak->IsBeingDestroyed()) {
                        return;
                      }
                      *answered = true;

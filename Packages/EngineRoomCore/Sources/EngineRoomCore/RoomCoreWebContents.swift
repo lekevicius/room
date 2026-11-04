@@ -753,6 +753,11 @@ public final class RoomCoreWebContents: NSObject, WebContents, RoomWebContentsDe
         let mapped = CertificateError(url: error.url, code: error.errorCode, description: error.errorName,
                                       certificateChain: error.certificateChain, isOverridable: error.isOverridable)
         uiDelegate.webContents(self, didFailCertificateCheck: mapped) { [weak self] proceed in
+            // Closing the tab answers its open prompts while Chromium is
+            // destroying the WebContents; RoomCore's denial would `Stop()` it
+            // there and crash in `PrerenderHostRegistry` (builds 24 and 28).
+            // A closed page has no navigation left to stop.
+            if let self, self.page.isClosed { return }
             if !proceed, let self {
                 self.certificateDenialPending = true
                 DispatchQueue.main.async { [weak self] in
@@ -1116,7 +1121,7 @@ final class RoomCorePageView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
-    override var isFlipped: Bool { true }
+    nonisolated override var isFlipped: Bool { true }
     override var mouseDownCanMoveWindow: Bool { false }
 
     func host(_ view: NSView) {
