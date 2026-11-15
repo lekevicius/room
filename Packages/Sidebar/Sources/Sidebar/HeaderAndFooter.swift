@@ -225,10 +225,11 @@ extension AddressFieldView: NSDraggingSource {
     }
 }
 
-/// The extensions in the sidebar's top bar (5.13, the user's design, Figma 157:233): one Liquid
-/// Glass group beside the toggle, the extensions menu's button (the puzzle piece) first, then the
-/// pinned extensions' action buttons (3.6b) that fit the strip; the rest go into the menu. With
-/// room for nothing else the puzzle piece alone (a glass circle) lists them all.
+/// The extensions in the sidebar's top bar (5.13, the user's design, Figma 157:233; reordered
+/// 2026-11-15, the user): one Liquid Glass group at the strip's trailing end, the pinned
+/// extensions' action buttons (3.6b) that fit, then the extensions menu's button (the puzzle
+/// piece) last; the rest go into the menu. With room for nothing else the puzzle piece alone
+/// (a glass circle) lists them all.
 public final class ExtensionBarView: NSView {
     /// The pinned extensions' action buttons, in order.
     private var actionButtons: [ExtensionActionButton] = []
@@ -313,13 +314,13 @@ public final class ExtensionBarView: NSView {
         let (shown, overflow) = fit
         overflowButton.isHidden = !overflow
         for (index, button) in actionButtons.enumerated() { button.isHidden = index >= shown }
-        let items: [NSButton] = (overflow ? [overflowButton] : []) + Array(actionButtons.prefix(shown))
+        let items: [NSButton] = Array(actionButtons.prefix(shown)) + (overflow ? [overflowButton] : [])
         group.setItems(items)
-        // One line, after the puzzle piece; none between the pinned actions (5.13, the user).
-        group.separatorsAfter = overflow ? [0] : []
+        // One line, before the puzzle piece; none between the pinned actions (5.13, the user).
+        group.separatorsAfter = overflow && shown > 0 ? [shown - 1] : []
         group.isHidden = items.isEmpty
         let width = GlassControlMetrics.groupWidth(items.count)
-        group.frame = NSRect(x: 0, y: ((bounds.height - GlassControlMetrics.size) / 2).rounded(), width: width, height: GlassControlMetrics.size)
+        group.frame = NSRect(x: max(0, bounds.width - width), y: ((bounds.height - GlassControlMetrics.size) / 2).rounded(), width: width, height: GlassControlMetrics.size)
         group.layoutSubtreeIfNeeded()
         layoutBadges(for: Array(actionButtons.prefix(shown)))
     }

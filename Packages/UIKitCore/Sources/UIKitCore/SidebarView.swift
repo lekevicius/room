@@ -5,9 +5,9 @@ import Design
 /// The sidebar region: a transparent area over the window material that
 /// moves the window when dragged (the Room Browser design, 2026-10-07).
 /// Its top bar is laid out around the traffic lights: after the zoom button
-/// the sidebar toggle and `accessoryView` (the extensions), and Back, Forward
-/// and Reload (`navigationView`) at the trailing end, all centred on the
-/// buttons. Under it, `headerView` (the address field) gets a row as wide as
+/// the sidebar toggle, Back, Forward and Reload (`navigationView`), then
+/// `accessoryView` (the extensions) to the trailing end, all centred on the
+/// buttons (`TopBarLayout`). Under it, `headerView` (the address field) gets a row as wide as
 /// the rows' pill, or the space title shows there while no header view is
 /// set. `bodyView` fills the rest.
 public final class SidebarView: NSView {
@@ -29,7 +29,7 @@ public final class SidebarView: NSView {
         }
     }
 
-    /// Back (and Forward) and Reload at the top bar's trailing end.
+    /// Back (and Forward) and Reload, after the toggle.
     public var navigationView: NavigationButtonsView? {
         didSet {
             guard navigationView !== oldValue else { return }
@@ -44,9 +44,9 @@ public final class SidebarView: NSView {
         }
     }
 
-    /// Between the toggle and the navigation buttons: gets all the width
+    /// After the navigation buttons to the trailing end: gets all the width
     /// there is and shows what fits (the extension bar); its `fittingSize` width is the least
-    /// it can show (the puzzle piece alone), which the bar keeps before Reload.
+    /// it can show (the puzzle piece alone), which the bar keeps after Reload.
     public var accessoryView: NSView? {
         didSet {
             guard accessoryView !== oldValue else { return }

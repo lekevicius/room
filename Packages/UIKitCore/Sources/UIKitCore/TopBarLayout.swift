@@ -1,13 +1,13 @@
 import CoreGraphics
 import Design
 
-/// The sidebar's top bar beside the traffic lights (5.13, the user's design, Figma 157:233):
-/// the sidebar toggle `topBarLeadingGap` after the zoom button, then the extensions (a glass
-/// group, leading-aligned in the strip that follows); at the trailing end (the rows' trailing
-/// inset) Back (and Forward) and Reload; AppKit's 32 pt glass controls, 8 pt apart, centred on
-/// the traffic lights. With no room for the extensions' smallest form (`accessoryMinimum`, the
-/// puzzle piece alone) Reload goes first, then the toggle (⌘S remains); the extensions get what
-/// is left, possibly nothing.
+/// The sidebar's top bar beside the traffic lights (5.13, the user's design, Figma 157:233;
+/// reordered 2026-11-15, the user): the sidebar toggle `topBarLeadingGap` after the zoom button,
+/// then Back (and Forward) and Reload; after a gap the extensions' strip runs to the trailing end
+/// (the rows' trailing inset; the extension bar aligns its group there). AppKit's 32 pt glass
+/// controls, 8 pt apart, centred on the traffic lights. With no room for the extensions'
+/// smallest form (`accessoryMinimum`, the puzzle piece alone) Reload goes first, then the toggle
+/// (⌘S remains); the extensions get what is left, possibly nothing.
 public struct TopBarLayout: Equatable, Sendable {
     /// `nil` while the toggle does not fit.
     public var toggle: CGRect?
@@ -46,9 +46,9 @@ public struct TopBarLayout: Equatable, Sendable {
         showsReload = reload
         toggle = showsToggle ? CGRect(x: leading, y: y, width: size, height: size) : nil
         let navWidth = reload ? navigationWidths.withReload : navigationWidths.withoutReload
-        navigation = CGRect(x: trailing - navWidth, y: y, width: navWidth, height: size)
-        let accessoryX = toggle.map { $0.maxX + gap } ?? leading
-        accessory = CGRect(x: accessoryX, y: y, width: max(0, navigation.minX - gap - accessoryX), height: size)
+        navigation = CGRect(x: toggle.map { $0.maxX + gap } ?? leading, y: y, width: navWidth, height: size)
+        let accessoryX = navigation.maxX + gap
+        accessory = CGRect(x: accessoryX, y: y, width: max(0, trailing - accessoryX), height: size)
         buttonSize = size
         bottom = centerY + size / 2
     }
