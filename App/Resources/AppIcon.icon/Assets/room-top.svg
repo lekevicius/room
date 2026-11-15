@@ -1,0 +1,15 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_210_230)">
+<path d="M-114.001 45C-326.001 -167 131.18 -19.1946 421.999 -35C868.539 -59.2684 1140.75 434.748 617.5 535.945C608.57 537.672 603.863 524.15 611.391 519.044C780.956 404.029 759.503 185.313 522.999 240C190.001 316.999 -1.32452 157.677 -114.001 45Z" fill="url(#paint0_radial_210_230)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_210_230" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(639 519) rotate(-56.2565) scale(891.127 809.819)">
+<stop stop-color="#EECCFF"/>
+<stop offset="0.490022" stop-color="#806FFF"/>
+<stop offset="1" stop-color="#00B4DD"/>
+</radialGradient>
+<clipPath id="clip0_210_230">
+<rect width="1024" height="1024" fill="white"/>
+</clipPath>
+</defs>
+</svg>

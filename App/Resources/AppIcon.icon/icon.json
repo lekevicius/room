@@ -1,36 +1,203 @@
 {
   "features" : [
-    "specular-location"
+    "refractivity"
   ],
   "fill" : {
-    "automatic-gradient" : "display-p3:0.95651,0.93799,0.94141,1.00000"
+    "linear-gradient" : [
+      "display-p3:0.05087,0.05850,0.29299,1.00000",
+      "display-p3:0.78892,0.61010,0.73143,1.00000"
+    ]
   },
   "groups" : [
     {
       "blur-material" : null,
       "layers" : [
         {
-          "image-name" : "Image.png",
-          "name" : "Image",
+          "image-name" : "room-leg.svg",
+          "name" : "room-leg"
+        },
+        {
+          "image-name" : "room-stem.svg",
+          "name" : "room-stem"
+        },
+        {
+          "image-name" : "room-top.svg",
+          "name" : "room-top"
+        }
+      ],
+      "refractivity" : {
+        "depth" : 0.083515625,
+        "enabled" : true,
+        "strength" : -0.21015625
+      },
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    },
+    {
+      "blend-mode" : "screen",
+      "hidden" : true,
+      "layers" : [
+        {
+          "fill" : {
+            "solid" : "srgb:0.78869,0.79238,0.89104,1.00000"
+          },
+          "image-name" : "room-dot.svg",
+          "name" : "room-dot",
           "position" : {
-            "scale" : 0.5,
+            "scale" : 1,
             "translation-in-points" : [
-              0,
-              0
+              -100,
+              165
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.78869,0.79238,0.89104,1.00000"
+          },
+          "image-name" : "room-dot.svg",
+          "name" : "room-dot",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -436,
+              0.6491150000000516
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.78869,0.79238,0.89104,1.00000"
+          },
+          "image-name" : "room-dot.svg",
+          "name" : "room-dot",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              430,
+              -340
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.78869,0.79238,0.89104,1.00000"
+          },
+          "image-name" : "room-small-star 2.svg",
+          "name" : "room-small-star 2",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              203,
+              137.32454999999993
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.78869,0.79238,0.89104,1.00000"
+          },
+          "image-name" : "room-small-star 2.svg",
+          "name" : "room-small-star 2",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              79,
+              -165
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.78869,0.79238,0.89104,1.00000"
+          },
+          "image-name" : "room-small-star 2.svg",
+          "name" : "room-small-star 2",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              11.999996250000095,
+              397
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.78869,0.79238,0.89104,1.00000"
+          },
+          "image-name" : "room-large-star.svg",
+          "name" : "room-large-star",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -184,
+              297
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.78869,0.79238,0.89104,1.00000"
+          },
+          "image-name" : "room-large-star.svg",
+          "name" : "room-large-star",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              391.5885268741161,
+              64
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.78869,0.79238,0.89104,1.00000"
+          },
+          "image-name" : "room-large-star.svg",
+          "name" : "room-large-star",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -361.5610261761371,
+              -155
             ]
           }
         }
       ],
-      "refractivity" : {
-        "depth" : 0,
-        "enabled" : false,
-        "strength" : 0.49875
-      },
+      "lighting" : "individual",
       "shadow" : {
-        "kind" : "layer-color",
+        "kind" : "neutral",
         "opacity" : 0.5
       },
-      "specular" : "inside",
+      "specular" : true,
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    },
+    {
+      "layers" : [
+        {
+          "hidden" : true,
+          "image-name" : "room-all.svg",
+          "name" : "room-all"
+        },
+        {
+          "hidden" : false,
+          "image-name" : "room-bg.svg",
+          "name" : "room-bg"
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
       "translucency" : {
         "enabled" : true,
         "value" : 0.3
