@@ -11,6 +11,30 @@
   "groups" : [
     {
       "blur-material" : null,
+      "hidden" : false,
+      "layers" : [
+        {
+          "image-name" : "ribbon.svg",
+          "name" : "ribbon"
+        }
+      ],
+      "refractivity" : {
+        "depth" : 0.083515625,
+        "enabled" : true,
+        "strength" : -0.21015625
+      },
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    },
+    {
+      "blur-material" : null,
+      "hidden" : true,
       "layers" : [
         {
           "image-name" : "room-leg.svg",
